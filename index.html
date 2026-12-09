@@ -27,18 +27,11 @@
   .info p { margin:0; }
   .title { font-size:.95rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .price { margin-top:4px !important; }
-  .price s, .price strong { white-space:nowrap; }
   .price s { color:var(--muted); font-size:.85rem; margin-right:6px; }
   .price strong { color:var(--accent); }
   .store { color:var(--muted); font-size:.8rem; }
   .buy { flex:0 0 auto; padding:8px 12px; border-radius:10px; background:var(--accent);
          color:#fff; font-size:.85rem; font-weight:700; }
-  .search { position:sticky; top:0; z-index:2; padding:10px 0; margin-bottom:6px; background:var(--bg); }
-  .search input { width:100%; padding:13px 16px 13px 44px; border:1px solid #ddd9d2; border-radius:14px;
-                  font:inherit; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%236d6a64' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") no-repeat 14px center; }
-  .search input:focus { outline:2px solid var(--accent); border-color:transparent; }
-  .count { margin:0 0 10px; color:var(--muted); font-size:.85rem; }
-  .card[hidden] { display:none; }
   .empty, footer { text-align:center; color:var(--muted); }
   footer { font-size:.75rem; margin-top:28px; }
 </style>
@@ -50,12 +43,17 @@
     <p>Os achados do Instagram, com link direto. O mais novo fica em cima.</p>
   </header>
   <a class="group" href="https://chat.whatsapp.com/DaPalCMJMPB6KCzWfwGGZN" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Buscar produto (ex.: fone, airfryer, tapete)" autocomplete="off" aria-label="Buscar produto">
-  </div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <div id="list">
-    <a class="card" data-search="Tapete de Atividades Infantil Emborrachado 1,20 m x 1,80 m x 0,6 mm - Térmico  2,00 X 1,50M X 0,5MM Shopee" href="https://s.shopee.com.br/4LLaRxuqsm" target="_blank" rel="noopener sponsored">
+  
+    <a class="card" href="https://s.shopee.com.br/20xfggEMxE" target="_blank" rel="noopener sponsored">
+      <div class="thumb"><img src="https://cf.shopee.com.br/file/br-11134207-820l6-mnxklse3v4ld20" alt="" loading="lazy"><span class="badge">-31%</span></div>
+      <div class="info">
+        <p class="title">Ampola Abridor De Garrafa Chaveiro-Em Forma De Cortador Enfermeira Médico Ajuda Medicação Frasco Disjuntor Ferramenta</p>
+        <p class="price"><s>R$ 15,93</s><strong>R$ 10,99</strong></p>
+        <p class="store">Shopee</p>
+      </div>
+      <span class="buy">Comprar</span>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/4LLaRxuqsm" target="_blank" rel="noopener sponsored">
       <div class="thumb"><img src="https://cf.shopee.com.br/file/br-11134207-820l4-mu1ffht9b6rmae" alt="" loading="lazy"><span class="badge">-40%</span></div>
       <div class="info">
         <p class="title">Tapete de Atividades Infantil Emborrachado 1,20 m x 1,80 m x 0,6 mm - Térmico  2,00 X 1,50M X 0,5MM</p>
@@ -63,36 +61,8 @@
         <p class="store">Shopee</p>
       </div>
       <span class="buy">Comprar</span>
-    </a></div>
-  <p class="empty" id="none" hidden>Nenhum achado com esse nome ainda. Entra no grupo: sai coisa nova todo dia!</p>
+    </a>
   <footer>Links de afiliado: você paga o mesmo preço e ajuda o perfil.</footer>
 </main>
-<script>
-(function () {
-  var input = document.getElementById("q");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
-  var count = document.getElementById("count");
-  var none = document.getElementById("none");
-  function norm(text) {
-    return (text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  }
-  cards.forEach(function (card) { card._text = norm(card.getAttribute("data-search")); });
-  function apply() {
-    var words = norm(input.value).split(/\s+/).filter(Boolean);
-    var shown = 0;
-    cards.forEach(function (card) {
-      var ok = words.every(function (w) { return card._text.indexOf(w) !== -1; });
-      card.hidden = !ok;
-      if (ok) shown++;
-    });
-    count.textContent = words.length ? shown + " achado(s) para \u201c" + input.value.trim() + "\u201d" : cards.length + " achado(s)";
-    none.hidden = shown > 0 || !cards.length;
-  }
-  var params = new URLSearchParams(location.search);
-  if (params.get("q")) input.value = params.get("q");
-  input.addEventListener("input", apply);
-  apply();
-})();
-</script>
 </body>
 </html>
